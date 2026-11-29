@@ -1,73 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080a15">
-  <meta name="description" content="An interactive amplitude modulation laboratory. Explore AM signals, spectra, modulation index, and power with live controls.">
-  <title>CommSysLab — Amplitude Modulation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM Modulation Lab</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="CommSysLab home"><span class="brand-mark">∿</span><span>CommSys<span class="brand-accent">Lab</span></span></a>
-    <span class="top-label">SIGNAL PROCESSING LABORATORY</span>
-    <button class="theme-button" id="themeToggle" aria-label="Toggle light theme" title="Toggle theme">◐</button>
-  </header>
-  <main class="page">
-    <section class="hero">
-      <div class="eyebrow"><span class="live-dot"></span> INTERACTIVE SIMULATOR <span class="eyebrow-sep">/</span> COMMUNICATION SYSTEMS</div>
-      <h1>Amplitude <span>modulation</span></h1>
-      <p class="hero-copy">See how information rides on a carrier. Adjust the signal, explore the spectrum, and make modulation click.</p>
-      <nav class="section-nav" aria-label="Page sections"><a class="active" href="#simulator">AM simulator</a><a href="#concepts">Key concepts</a><a href="#how-it-works">How it works</a></nav>
-    </section>
-    <section id="simulator" class="simulator-layout">
-      <aside class="panel controls-panel">
-        <div class="panel-heading"><div><span class="section-index">01</span><h2>Signal controls</h2></div><span class="live-tag"><span class="live-dot"></span> LIVE</span></div>
-        <label class="field-label" for="waveform">Message waveform</label>
-        <select id="waveform"><option value="sine">Sine wave</option><option value="square">Square wave</option><option value="triangle">Triangle wave</option><option value="sawtooth">Sawtooth wave</option></select>
-        <div class="control-block"><div class="control-caption"><label for="fm">Message frequency <i>fₘ</i></label><output id="fmOut">1.0 kHz</output></div><input id="fm" type="range" min="0.5" max="3" value="1" step="0.1"></div>
-        <div class="control-block"><div class="control-caption"><label for="fc">Carrier frequency <i>f꜀</i></label><output id="fcOut">20 kHz</output></div><input id="fc" type="range" min="5" max="40" value="20" step="1"></div>
-        <div class="control-block"><div class="control-caption"><label for="amplitude">Carrier amplitude <i>A꜀</i></label><output id="amplitudeOut">1.0 V</output></div><input id="amplitude" type="range" min="0.5" max="2" value="1" step="0.1"></div>
-        <div class="control-block"><div class="control-caption"><label for="index">Modulation index <i>μ</i></label><output id="indexOut">0.50</output></div><input id="index" type="range" min="0" max="1.5" value="0.5" step="0.01"></div>
-        <div class="mode-heading"><span>MODULATION SCHEME</span><span class="info" title="Choose how the message and carrier are combined">i</span></div>
-        <div class="scheme-tabs" role="group" aria-label="Modulation scheme"><button class="scheme active" data-scheme="conventional">Conventional AM</button><button class="scheme" data-scheme="dsbsc">DSB-SC</button><button class="scheme" data-scheme="ssb">SSB</button><button class="scheme" data-scheme="vsb">VSB</button></div>
-        <div class="button-row"><button class="listen-button" id="listen"><span>♪</span> <span>Listen</span></button><button class="reset-button" id="reset">↻ Reset</button></div>
-        <p class="listen-note" id="listenNote">Hear the message tone (press to play)</p>
-      </aside>
-      <div class="workspace">
-        <section class="metrics" aria-label="Live signal measurements">
-          <article class="metric"><span>MESSAGE BANDWIDTH</span><strong id="bandwidth">2.0 <small>kHz</small></strong></article>
-          <article class="metric"><span>MODULATION INDEX <i>μ</i></span><strong id="metricIndex">0.50</strong></article>
-          <article class="metric"><span>CARRIER POWER <i>P꜀</i></span><strong id="carrierPower">0.500 <small>W</small></strong></article>
-          <article class="metric"><span>SIDEBAND POWER <i>Pₛ</i></span><strong id="sidebandPower">0.063 <small>W</small></strong></article>
-          <article class="metric"><span>EFFICIENCY</span><strong id="efficiency">11.1<small>%</small></strong></article>
-        </section>
-        <section class="panel plots-panel"><div class="plots-heading"><div><span class="section-index">02</span><h2 id="plotTitle">Conventional AM</h2></div><span class="plots-hint"><span class="live-dot"></span> Signals update in real time</span></div>
-          <div class="chart-grid">
-            <figure class="chart-card"><figcaption><span class="legend-dot green"></span> Message signal <i>m(t)</i><span class="chart-context">TIME DOMAIN</span></figcaption><canvas id="messageTime" aria-label="Message signal time domain chart"></canvas></figure>
-            <figure class="chart-card"><figcaption><span class="legend-dot green"></span> Message spectrum <i>|M(f)|</i><span class="chart-context">FREQUENCY</span></figcaption><canvas id="messageSpectrum" aria-label="Message signal frequency spectrum chart"></canvas></figure>
-            <figure class="chart-card"><figcaption><span class="legend-dot blue"></span> Modulated signal <i>u(t)</i><span class="chart-context">TIME DOMAIN</span></figcaption><canvas id="amTime" aria-label="Modulated signal and envelope time domain chart"></canvas><div class="chart-legend"><span><i class="legend-line blue"></i> u(t)</span><span><i class="legend-line orange"></i> envelope</span></div></figure>
-            <figure class="chart-card"><figcaption><span class="legend-dot blue"></span> AM spectrum <i>|U(f)|</i><span class="chart-context">FREQUENCY</span></figcaption><canvas id="amSpectrum" aria-label="Modulated signal frequency spectrum chart"></canvas><div class="chart-legend"><span><i class="legend-line blue"></i> carrier</span><span><i class="legend-line orange"></i> sidebands</span></div></figure>
-          </div>
-        </section>
-        <div class="tip-bar"><span>↗</span><span><strong>Try this:</strong> Increase the modulation index past 1 to see overmodulation distort the envelope.</span></div>
-      </div>
-    </section>
-    <section id="concepts" class="concepts-section"><div class="section-title"><span class="section-index">03</span><div><h2>AM, at a glance</h2><p>Four ideas behind the signal on your screen.</p></div></div>
-      <div class="concept-grid">
-        <article class="concept-card"><span class="card-kicker">THE SIGNAL</span><h3>What is AM?</h3><p>A message signal varies the amplitude of a high-frequency carrier. The carrier carries the information through the air.</p><div class="formula">u(t) = A꜀ [1 + μ m(t)] cos(2π f꜀t)</div><span class="formula-note">The message shapes the carrier's envelope.</span></article>
-        <article class="concept-card"><span class="card-kicker orange-text">THE MODULATION INDEX</span><h3>Depth of modulation</h3><p>The modulation index sets how much the carrier amplitude changes as the message varies.</p><div class="formula orange-formula">μ = Aₘ / A꜀</div><span class="formula-note">For μ ≤ 1, the envelope stays intact.</span></article>
-        <article class="concept-card"><span class="card-kicker blue-text">THE SPECTRUM</span><h3>Sidebands carry data</h3><p>Modulation creates upper and lower sidebands, spaced from the carrier by the message frequency.</p><div class="formula blue-formula">f꜀ − fₘ &nbsp; · &nbsp; f꜀ &nbsp; · &nbsp; f꜀ + fₘ</div><span class="formula-note">Bandwidth = 2 × highest message frequency.</span></article>
-        <article class="concept-card"><span class="card-kicker purple-text">THE TRADE-OFF</span><h3>Power &amp; efficiency</h3><p>The carrier uses power but contains no new information. The sidebands do the communicating.</p><div class="formula purple-formula">η = μ² / (2 + μ²)</div><span class="formula-note">At μ = 1, conventional AM reaches 33.3%.</span></article>
-      </div>
-    </section>
-    <section id="how-it-works" class="bottom-note"><span class="bottom-icon">∿</span><p><strong>Made for learning.</strong> Explore how time and frequency domains connect. Drag a slider and watch the signal respond.</p><span class="bottom-tag">SIGNALS MADE VISIBLE</span></section>
-    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">∿</span><span>CommSys<span class="brand-accent">Lab</span></span></a><span>An interactive communication systems lab.</span><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
-  </main>
-  <script src="app.js"></script>
+<header>
+  <h1>AM Modulation Lab</h1>
+  <p>Change the message and carrier, switch modulation schemes, and watch the waveforms and spectra respond.</p>
+</header>
+<main>
+  <section class="controls" aria-label="Controls">
+    <label>Message waveform
+      <select id="shape"><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option></select>
+    </label>
+    <label>Modulation scheme
+      <select id="scheme"><option value="am">Conventional AM</option><option value="dsb">DSB-SC</option><option value="ssb">SSB (upper sideband)</option><option value="vsb">VSB (upper + vestige)</option></select>
+    </label>
+    <label>Message frequency <output id="o-fm"></output><input id="fm" type="range" min="0.5" max="4" step="0.1" value="1"></label>
+    <label>Carrier frequency <output id="o-fc"></output><input id="fc" type="range" min="6" max="40" step="1" value="12"></label>
+    <label>Carrier amplitude <output id="o-Ac"></output><input id="Ac" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+    <label id="mu-row">Modulation index <output id="o-mu"></output><input id="mu" type="range" min="0" max="1.5" step="0.05" value="0.7"></label>
+    <div class="buttons">
+      <button id="listen" type="button">Listen</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+    <p id="warn" class="warn" hidden>Index above 1 is overmodulation: the envelope no longer follows the message, so a simple envelope detector would distort it.</p>
+    <dl class="stats">
+      <div><dt>Bandwidth</dt><dd id="s-bw"></dd></div>
+      <div><dt>Total power</dt><dd id="s-p"></dd></div>
+      <div><dt>Efficiency</dt><dd id="s-eff"></dd></div>
+    </dl>
+    <p id="note" class="note"></p>
+  </section>
+
+  <section class="plots">
+    <figure><figcaption>Message signal <span class="key k-msg"></span></figcaption><canvas id="c-msg"></canvas></figure>
+    <figure><figcaption>Carrier <span class="key k-car"></span></figcaption><canvas id="c-car"></canvas></figure>
+    <figure><figcaption>Modulated signal <span class="key k-mod"></span> <span class="hint">dashed line: envelope</span></figcaption><canvas id="c-mod"></canvas></figure>
+    <div class="spectra">
+      <figure><figcaption>Message spectrum</figcaption><canvas id="c-smsg" class="spec"></canvas></figure>
+      <figure><figcaption>Modulated spectrum</figcaption><canvas id="c-smod" class="spec"></canvas></figure>
+    </div>
+    <p class="note">Time axes show two message periods. Spectra are illustrative discrete lines of the main components (message harmonics up to the 7th), not a sampled FFT. Conventional AM and DSB-SC use the standard time-domain equations; SSB and VSB are conceptual illustrations built from the message harmonics.</p>
+  </section>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
